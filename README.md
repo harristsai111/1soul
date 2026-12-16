@@ -1,12 +1,12 @@
 # 1soul · Matchmaker Agent
 
+**[Watch the video demo (1:57)](https://harristsai111.github.io/1soul/)** · [Download MP4](https://raw.githubusercontent.com/harristsai111/1soul/main/docs/demo/play-152.mp4) · [Sample Spotify export](docs/StreamingHistory0.json)
+
 **I'd introduce Maya to Ada.** They've played the same B-side 151 times between them. They also highlighted the same sentence in *Middlemarch*. Both wrote "kindness" in the margin.
 
 > Does buying you tea for play 152 of Cold Kettle count as the "kindness" we both wrote about in Middlemarch?
 
-[Read the six-slide pitch (PDF)](docs/1soul.pdf) · [Try a sample Spotify export](docs/StreamingHistory0.json)
-
-![Maya's sharing choices, the evidence for introducing her to Ada and the suggested first message](docs/preview.webp)
+[![Watch Play 152: Maya's sharing choices, the evidence for introducing her to Ada and the suggested first message](docs/preview.webp)](https://harristsai111.github.io/1soul/)
 
 ## Run locally
 
