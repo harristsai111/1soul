@@ -1,7 +1,7 @@
 """Seed community for the 1soul prototype.
 
-Each signal is something a person's app knows about them. A person only
-exposes a signal to matching after they tick it in their sharing settings.
+Each signal is something a person's app knows about them. SAMPLE_SHARES
+records the fictional members' choices; a new signal starts private.
 `entity` links signals across apps (a band on Spotify == the same band on YouTube).
 """
 
@@ -103,8 +103,20 @@ PEOPLE = {
     },
 }
 
+SAMPLE_SHARES = {
+    "maya": ("maya-sp-1", "maya-er-1", "maya-er-1-note"),
+    "tom": ("tom-yt-1", "tom-yt-2"),
+    "priya": ("priya-yt-1", "priya-sp-1"),
+    "jonas": ("jonas-yt-1", "jonas-pl-1"),
+    "elena": ("elena-pl-1", "elena-er-1", "elena-er-1-note"),
+    "sam": ("sam-yt-1", "sam-pl-1"),
+    "ada": ("ada-er-1", "ada-er-1-note", "ada-sp-1"),
+    "noor": ("noor-yt-1", "noor-sp-1"),
+}
+
 BANDS = {
-    "band:lantern-hours": {"name": "The Lantern Hours", "monthly_listeners": 412},
+    "band:lantern-hours": {"name": "The Lantern Hours", "monthly_listeners": 412,
+                           "b_sides": ("Cold Kettle",)},
     "band:taylor-swift": {"name": "Taylor Swift", "monthly_listeners": 95_000_000},
 }
 
@@ -113,7 +125,7 @@ TOPICS = {
     "topic:bouldering": {
         "videos": "bouldering videos", "none_yet": "climbed zero walls",
         "places": {"London": "The Arch Climbing Wall in Bermondsey"},
-        "plan": "Beginners' session at {place} this Saturday? You watch my feet, I'll watch yours.",
+        "plan": "Want to make it one wall at {place} on Saturday?",
         "first_go": "what a first problem feels like", "invite": "try your first problem",
     },
     "topic:sourdough": {

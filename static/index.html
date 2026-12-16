@@ -3,242 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1soul — introductions through the apps you already use</title>
-<style>
-  :root {
-    --bg: #faf7f2; --card: #fff; --ink: #1d1b19; --muted: #6f6a64; --line: #e8e2d9;
-    --accent: #d9480f; --accent-soft: #fff1e8;
-    --spotify: #1db954; --youtube: #e62117; --ereader: #8a5a2b; --trading: #3b5bdb;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
-  header { padding: 28px 40px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .logo { font: 700 28px/1 Georgia, serif; letter-spacing: -0.5px; }
-  .logo span { color: var(--accent); }
-  .tag { color: var(--muted); margin-top: 6px; }
-  .layout { display: grid; grid-template-columns: 340px 1fr; gap: 28px; padding: 28px 40px 60px; max-width: 1280px; }
-  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; padding: 20px; } header { padding: 20px; } }
-  aside, .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-  aside { padding: 20px; align-self: start; position: sticky; top: 20px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
-  select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
-  .app-group { margin-top: 18px; }
-  .app-name { font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .signal { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
-  .signal:hover { background: var(--bg); }
-  .signal input { margin-top: 4px; accent-color: var(--accent); }
-  .signal small { color: var(--muted); display: block; }
-  .privacy { font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
-  .tabs { display: inline-flex; background: #efe9e0; border-radius: 10px; padding: 3px; }
-  .tabs button { font: inherit; border: 0; background: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; color: var(--muted); }
-  .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-  .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
-  .count { color: var(--muted); }
-  .card { padding: 22px; margin-bottom: 18px; }
-  .pair { display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; }
-  .amp { color: var(--muted); font-family: Georgia, serif; font-style: italic; }
-  .names { font-weight: 600; font-size: 17px; }
-  .cities { color: var(--muted); font-size: 13px; }
-  .score { margin-left: auto; text-align: right; font-size: 12px; color: var(--muted); }
-  .score b { display: block; font-size: 20px; color: var(--ink); }
-  .conn { margin-top: 18px; }
-  .conn + .conn { border-top: 1px dashed var(--line); padding-top: 16px; }
-  .headline { font: 600 19px/1.3 Georgia, serif; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .chip { font: 600 11px/1 ui-sans-serif, system-ui, sans-serif; padding: 4px 8px; border-radius: 99px; color: #fff; letter-spacing: .02em; }
-  .why { margin: 10px 0 0; padding-left: 18px; }
-  .why li { margin: 3px 0; }
-  .evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-  .ev { background: var(--bg); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
-  .ev b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
-  .spark { grid-column: 1 / -1; background: var(--bg); border-radius: 10px; padding: 10px 12px; }
-  .legend { font-size: 12px; color: var(--muted); display: flex; gap: 14px; }
-  .msg { margin-top: 14px; background: var(--accent-soft); border-radius: 14px 14px 14px 4px; padding: 14px 16px; }
-  .msg .from { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
-  .msg p { margin: 0; font-size: 16px; }
-  .actions { margin-top: 10px; display: flex; gap: 8px; }
-  .btn { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
-  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .empty { text-align: center; color: var(--muted); padding: 50px 20px; }
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .toast.show { opacity: 1; }
-</style>
+<title>1soul — Matchmaker</title>
+<meta name="description" content="An introduction and a first message, built from moments both people chose to share.">
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
 </head>
 <body>
-<header>
-  <div>
-    <div class="logo">1<span>soul</span></div>
-    <div class="tag">Introductions made from what you choose to share — and a first message only the two of you could get.</div>
+<header class="top">
+  <div class="wrap">
+    <div class="logo"><img src="/mark.svg" alt="">1soul</div>
+    <nav aria-label="Introductions">
+      <button data-mode="mine" aria-pressed="true">For you</button>
+      <button data-mode="all" aria-pressed="false">All pairs</button>
+    </nav>
+    <button id="help" class="text-button" aria-label="How it works" aria-haspopup="dialog">
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#help"/></svg><span>How it works</span>
+    </button>
+    <button id="profile" aria-haspopup="dialog" aria-label="Switch demo profile" disabled></button>
   </div>
-  <label>Viewing as <select id="viewer"></select></label>
 </header>
-
-<div class="layout">
-  <aside>
-    <h2 id="share-title">What you share</h2>
-    <div id="signals"></div>
-    <div class="note">Nothing is matched unless <em>both</em> people tick it. Trading amounts never leave your account — the agent only compares the shape of your weekly chart.</div>
+<div class="wrap layout">
+  <aside aria-label="Matchmaker controls">
+    <button id="expand" class="panel" aria-controls="controls" aria-expanded="false"></button>
+    <div id="controls"></div>
   </aside>
-
   <main>
-    <div class="toolbar">
-      <div class="tabs">
-        <button data-mode="everyone" class="on">Who the agent would introduce</button>
-        <button data-mode="mine">Introductions for me</button>
+    <div class="section-title">
+      <h1 id="title">Your introductions</h1>
+      <div class="pager" hidden>
+        <span id="position" aria-live="polite"></span>
+        <button class="round" data-step="-1" aria-label="Previous introduction"><svg class="icon" aria-hidden="true"><use href="/icons.svg#back"/></svg></button>
+        <button class="round" data-step="1" aria-label="Next introduction"><svg class="icon" aria-hidden="true"><use href="/icons.svg#forward"/></svg></button>
       </div>
-      <span class="count" id="count"></span>
     </div>
-    <div id="intros"></div>
+    <div id="result"><p class="status">Finding introductions...</p></div>
+    <noscript>Enable JavaScript to choose what to share and see your introductions.</noscript>
   </main>
 </div>
-<div class="toast" id="toast"></div>
-
-<script>
-const APP_COLOR = { spotify: "var(--spotify)", youtube: "var(--youtube)", ereader: "var(--ereader)", trading: "var(--trading)" };
-const AVATAR = ["#d9480f", "#2b8a3e", "#5f3dc4", "#1971c2", "#c2255c", "#e67700", "#0c8599"];
-const state = { viewer: "maya", mode: "everyone", people: [] };
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const api = (p, opts) => fetch(p, opts).then((r) => r.json());
-
-function avatar(p) {
-  const i = state.people.findIndex((x) => x.id === p.id);
-  return `<div class="avatar" style="background:${AVATAR[i % AVATAR.length]}">${esc(p.name[0])}</div>`;
-}
-
-function describeOwn(s) {
-  switch (s.kind) {
-    case "replay": return [`${s.label} — ${s.track}`, `${s.plays} plays` + (s.monthly_listeners ? ` · ${s.monthly_listeners.toLocaleString()} monthly listeners` : "")];
-    case "saved": return s.video ? [s.video, `Saved clip · audience of ${s.audience}`]
-                                 : [`${s.label} videos`, `${s.count} saved · ${s.tried ? "has tried it" : "never tried it"}`];
-    case "highlight": return [`“${s.label}”`, `${s.book} · your note: ${s.note}`];
-    case "pnl": return [s.label, `Total ${s.total.toLocaleString()} — visible only to you`];
-  }
-}
-
-function describeShared(s) {
-  switch (s.kind) {
-    case "replay": return `${s.track}${s.b_side ? " (B-side)" : ""} by ${s.label} — ${s.plays} plays`;
-    case "saved": return s.video ? `Saved “${s.video}” (audience: ${s.audience})` : `${s.count} ${s.label.toLowerCase()} videos saved · ${s.tried ? "has tried it" : "never tried it"}`;
-    case "highlight": return `Highlighted in ${s.book} · note: “${s.note}”`;
-    case "pnl": return "Weekly P&L shape (amounts hidden)";
-  }
-}
-
-function sparkline(a, b, colors) {
-  const w = 560, h = 70, n = a.length, x = (i) => (i / (n - 1)) * w, y = (v) => h / 2 - v * (h / 2 - 4);
-  const path = (s) => s.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none">
-    <line x1="0" x2="${w}" y1="${h / 2}" y2="${h / 2}" stroke="#ddd" stroke-dasharray="3 3"/>
-    <path d="${path(a)}" fill="none" stroke="${colors[0]}" stroke-width="2.5"/>
-    <path d="${path(b)}" fill="none" stroke="${colors[1]}" stroke-width="2.5" stroke-dasharray="6 4"/></svg>`;
-}
-
-function renderConnection(intro, c) {
-  const from = c.from === intro.a.id ? intro.a : intro.b, to = c.from === intro.a.id ? intro.b : intro.a;
-  const sf = c.shared[from.id], st = c.shared[to.id];
-  const apps = [...new Set([sf.app, st.app])];
-  const chips = apps.map((a) => `<span class="chip" style="background:${APP_COLOR[a]}">${esc(a === sf.app ? sf.app_name : st.app_name)}</span>`).join("");
-  let evidence;
-  if (sf.kind === "pnl") {
-    const ia = state.people.findIndex((p) => p.id === from.id), ib = state.people.findIndex((p) => p.id === to.id);
-    const ca = AVATAR[ia % AVATAR.length], cb = AVATAR[ib % AVATAR.length];
-    evidence = `<div class="evidence"><div class="spark">${sparkline(sf.shape, st.shape, [ca, cb])}
-      <div class="legend"><span style="color:${ca}">━ ${esc(from.name)}</span><span style="color:${cb}">╍ ${esc(to.name)}</span><span>Each line scaled to its own biggest week — no amounts shared.</span></div></div></div>`;
-  } else {
-    evidence = `<div class="evidence">
-      <div class="ev"><b>${esc(from.name)} shared · ${esc(sf.app_name)}</b>${esc(describeShared(sf))}</div>
-      <div class="ev"><b>${esc(to.name)} shared · ${esc(st.app_name)}</b>${esc(describeShared(st))}</div></div>`;
-  }
-  return `<div class="conn">
-    <div class="headline">${esc(c.headline)} ${chips}</div>
-    <ul class="why">${c.why.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
-    ${evidence}
-    <div class="msg"><div class="from">Suggested first message · ${esc(from.name)} → ${esc(to.name)}</div><p>${esc(c.message)}</p></div>
-    <div class="actions"><button class="btn primary" data-send="${esc(to.name)}">Send via 1soul</button><button class="btn" data-copy="${esc(c.message)}">Copy</button></div>
-  </div>`;
-}
-
-function orient(intro) {
-  if (state.mode !== "mine" || intro.a.id === state.viewer) return intro;
-  return { ...intro, a: intro.b, b: intro.a };
-}
-
-function renderIntros(list) {
-  $("#count").textContent = `${list.length} introduction${list.length === 1 ? "" : "s"}`;
-  if (!list.length) {
-    $("#intros").innerHTML = `<div class="card empty">No introductions yet. Share a little more on the left — the agent only looks at what both people chose to share.</div>`;
-    return;
-  }
-  $("#intros").innerHTML = list.map(orient).map((i) => `<div class="card">
-    <div class="pair">${avatar(i.a)}<span class="amp">&amp;</span>${avatar(i.b)}
-      <div><div class="names">${esc(i.a.name)} &amp; ${esc(i.b.name)}</div><div class="cities">${esc(i.a.city)} · ${esc(i.b.city)}</div></div>
-      <div class="score"><b>${Math.round(i.score)}</b>match</div></div>
-    ${i.connections.map((c) => renderConnection(i, c)).join("")}
-  </div>`).join("");
-}
-
-function renderSignals(me) {
-  $("#share-title").textContent = `What ${me.name} shares`;
-  const groups = {};
-  me.signals.forEach((s) => (groups[s.app] ??= []).push(s));
-  $("#signals").innerHTML = Object.entries(groups).map(([app, sigs]) => `<div class="app-group">
-    <div class="app-name"><span class="dot" style="background:${APP_COLOR[app]}"></span>${esc(sigs[0].app_name)}</div>
-    ${sigs.map((s) => { const [t, sub] = describeOwn(s); return `<label class="signal">
-      <input type="checkbox" data-signal="${s.id}" ${me.shared.includes(s.id) ? "checked" : ""}>
-      <span>${esc(t)}<small>${esc(sub)}</small></span></label>`; }).join("")}
-    ${app === "trading" ? `<div class="privacy">Only the shape of your chart is ever compared.</div>` : ""}
-  </div>`).join("");
-}
-
-let refreshSeq = 0;
-async function refresh() {
-  const seq = ++refreshSeq;
-  const [me, intros] = await Promise.all([
-    api(`/api/me?id=${state.viewer}`),
-    api(state.mode === "mine" ? `/api/introductions?for=${state.viewer}` : "/api/introductions"),
-  ]);
-  if (seq !== refreshSeq) return;
-  renderSignals(me);
-  renderIntros(intros);
-}
-
-function toast(text) {
-  const t = $("#toast"); t.textContent = text; t.classList.add("show");
-  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 1800);
-}
-
-document.addEventListener("change", async (e) => {
-  if (e.target.id === "viewer") { state.viewer = e.target.value; return refresh(); }
-  if (e.target.dataset.signal) {
-    e.target.disabled = true;
-    try {
-      await api("/api/share", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: state.viewer, signal_id: e.target.dataset.signal, shared: e.target.checked }) });
-    } catch { toast("Couldn't save — try again"); }
-    refresh();
-  }
-});
-
-document.addEventListener("click", (e) => {
-  const tab = e.target.closest("[data-mode]");
-  if (tab) {
-    state.mode = tab.dataset.mode;
-    document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b === tab));
-    return refresh();
-  }
-  if (e.target.dataset.copy) { navigator.clipboard?.writeText(e.target.dataset.copy); toast("Copied"); }
-  if (e.target.dataset.send) toast(`Intro sent to ${e.target.dataset.send}`);
-});
-
-(async () => {
-  state.people = await api("/api/people");
-  $("#viewer").innerHTML = state.people.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
-  $("#viewer").value = state.viewer;
-  refresh();
-})();
-</script>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-header">
+    <h2 id="sheet-title"></h2>
+    <button class="round" id="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"/></svg></button>
+  </div>
+  <div id="sheet-body"></div>
+</dialog>
+<div id="toast" role="status"></div>
 </body>
 </html>

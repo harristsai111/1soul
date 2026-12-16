@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="spotify" viewBox="0 0 24 24">
+    <circle fill="#1bc760" stroke="none" cx="12" cy="12" r="11.8"/>
+    <path stroke="#10271a" stroke-width="2.05" d="M5.1 8.4c4.8-1.45 10.15-.94 14.05 1.23"/>
+    <path stroke="#10271a" stroke-width="1.8" d="M6 12.15c4.1-1.23 8.57-.72 12 1.16"/>
+    <path stroke="#10271a" stroke-width="1.6" d="M6.6 15.65c3.66-.94 7.02-.6 10.06.98"/>
+  </symbol>
+  <symbol id="youtube" viewBox="0 0 24 24">
+    <rect width="24" height="17" y="3.5" rx="5" fill="#f03128" stroke="none"/>
+    <path d="M10 8.2v7.6l6.3-3.8z" fill="#fff" stroke="none"/>
+  </symbol>
+  <symbol id="ereader" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="6" fill="#bc692c" stroke="none"/>
+    <path stroke-width="1" stroke="#fffaf1" fill="#fffaf1" d="M4.8 6.7q2.8-.9 6.15 1.1V18q-3.3-1.9-6.15-1.1zm14.4 0q-2.8-.9-6.15 1.1V18q3.3-1.9 6.15-1.1z"/>
+  </symbol>
+  <symbol id="trading" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="6" fill="#326a69" stroke="none"/>
+    <path stroke-width="2" stroke="white" d="m4.5 16 4-5 3 3 7.5-7m-4 0h4v4"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4c-1.1.7-1.6 1.2-1.6 2.5M12 17h.01"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="13" rx="2.6"/><path d="M15.5 5.5V5A2.5 2.5 0 0 0 13 2.5H5.5A2.5 2.5 0 0 0 3 5v8a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M14.8 5.5 18 2.3a1.6 1.6 0 0 1 2.2 0l1.5 1.5a1.6 1.6 0 0 1 0 2.2l-3.2 3.2m-3.7-3.7L4 16.3 3 21l4.7-1L18.5 9.2m-3.7-3.7 3.7 3.7"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 4v6h6M3.2 10a9 9 0 1 1 1 6.5"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c2.6 0 3.8 1.3 5 3.1M3 18h2c6.2 0 6.7-12 13.2-12H21m-7 9c1.2 2 2.1 3 4.5 3H21M18 3l3 3-3 3m0 6 3 3-3 3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4.2" y="10" width="15.6" height="11.5" rx="3"/><path d="M7 10V7.5a5 5 0 0 1 10 0V10m-5 5v2"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M10 1c1.7 8.3 2.6 9.2 10 11-7.4 1.7-8.3 2.7-10 11C8.4 14.7 7.4 13.7 0 12 7.4 10.2 8.4 9.3 10 1Zm9-1c.8 3.4 1.5 4.2 5 5-3.5.8-4.2 1.6-5 5-.9-3.4-1.5-4.2-5-5 3.5-.8 4.1-1.6 5-5Z"/>
+  </symbol>
+  <symbol id="message" viewBox="0 0 24 24"><path d="M6.1 19.4 3 21l.8-4.6A9.1 9.1 0 0 1 2.5 12C2.5 7 6.7 3 12 3s9.5 4 9.5 9-4.2 9-9.5 9c-2.2 0-4.2-.6-5.9-1.6Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18.5" rx="3" ry="2.5"/><ellipse cx="17" cy="16.5" rx="3" ry="2.5"/></symbol>
+</svg>
