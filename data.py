@@ -11,12 +11,12 @@ PEOPLE = {
         "signals": [
             {"id": "maya-sp-1", "app": "spotify", "kind": "replay",
              "entity": "band:lantern-hours", "label": "The Lantern Hours",
-             "track": "Cold Kettle", "b_side": True, "plays": 87, "monthly_listeners": 412},
+             "track": "Cold Kettle", "b_side": True, "plays": 87},
             {"id": "maya-sp-2", "app": "spotify", "kind": "replay",
              "entity": "band:taylor-swift", "label": "Taylor Swift",
-             "track": "Cruel Summer", "plays": 40, "monthly_listeners": 95_000_000},
+             "track": "Cruel Summer", "plays": 40},
             {"id": "maya-er-1", "app": "ereader", "kind": "highlight",
-             "entity": "quote:middlemarch-difficult", "book": "Middlemarch",
+             "entity": "quote:middlemarch-difficult", "book": "Middlemarch", "author": "George Eliot",
              "label": "What do we live for, if it is not to make life less difficult to each other?",
              "note": "kindness is daily work, not a grand gesture"},
         ],
@@ -29,7 +29,8 @@ PEOPLE = {
              "video": "The Lantern Hours – live at The Fiddler's Elbow", "audience": 12,
              "venue": "The Fiddler's Elbow"},
             {"id": "tom-yt-2", "app": "youtube", "kind": "saved",
-             "entity": "topic:sourdough", "label": "Sourdough", "count": 6, "tried": True},
+             "entity": "topic:sourdough", "label": "Sourdough",
+             "count": 6, "tried": True, "favourite": "Ear, crumb and the perfect bake"},
         ],
     },
     "priya": {
@@ -40,7 +41,7 @@ PEOPLE = {
              "count": 23, "tried": False, "favourite": "Magnus Midtbø tries a V10"},
             {"id": "priya-sp-1", "app": "spotify", "kind": "replay",
              "entity": "band:taylor-swift", "label": "Taylor Swift",
-             "track": "Cruel Summer", "plays": 55, "monthly_listeners": 95_000_000},
+             "track": "Cruel Summer", "plays": 55},
         ],
     },
     "jonas": {
@@ -61,7 +62,7 @@ PEOPLE = {
              "entity": "pnl:weekly", "label": "Weekly P&L (12 weeks)",
              "weekly": [1900, 2800, -1600, 2900, 3800, -2300, -7400, 600, 6900, 1700, 400, 3200]},
             {"id": "elena-er-1", "app": "ereader", "kind": "highlight",
-             "entity": "quote:middlemarch-difficult", "book": "Middlemarch",
+             "entity": "quote:middlemarch-difficult", "book": "Middlemarch", "author": "George Eliot",
              "label": "What do we live for, if it is not to make life less difficult to each other?",
              "note": "the point of money is buying time for people you love"},
         ],
@@ -81,13 +82,45 @@ PEOPLE = {
         "name": "Ada", "city": "Walthamstow, London",
         "signals": [
             {"id": "ada-er-1", "app": "ereader", "kind": "highlight",
-             "entity": "quote:middlemarch-difficult", "book": "Middlemarch",
+             "entity": "quote:middlemarch-difficult", "book": "Middlemarch", "author": "George Eliot",
              "label": "What do we live for, if it is not to make life less difficult to each other?",
              "note": "small daily kindness is the real work"},
             {"id": "ada-sp-1", "app": "spotify", "kind": "replay",
              "entity": "band:lantern-hours", "label": "The Lantern Hours",
-             "track": "Cold Kettle", "b_side": True, "plays": 64, "monthly_listeners": 412},
+             "track": "Cold Kettle", "b_side": True, "plays": 64},
         ],
+    },
+    "noor": {
+        "name": "Noor", "city": "Stoke Newington, London",
+        "signals": [
+            {"id": "noor-yt-1", "app": "youtube", "kind": "saved",
+             "entity": "topic:sourdough", "label": "Sourdough",
+             "count": 14, "tried": False, "favourite": "Your first starter, day by day"},
+            {"id": "noor-sp-1", "app": "spotify", "kind": "replay",
+             "entity": "band:lantern-hours", "label": "The Lantern Hours",
+             "track": "Harbour Lights", "plays": 52},
+        ],
+    },
+}
+
+BANDS = {
+    "band:lantern-hours": {"name": "The Lantern Hours", "monthly_listeners": 412},
+    "band:taylor-swift": {"name": "Taylor Swift", "monthly_listeners": 95_000_000},
+}
+
+# How the agent talks about a hobby people watch but may not have tried yet.
+TOPICS = {
+    "topic:bouldering": {
+        "videos": "bouldering videos", "none_yet": "climbed zero walls",
+        "places": {"London": "The Arch Climbing Wall in Bermondsey"},
+        "plan": "Beginners' session at {place} this Saturday? You watch my feet, I'll watch yours.",
+        "first_go": "what a first problem feels like", "invite": "try your first problem",
+    },
+    "topic:sourdough": {
+        "videos": "sourdough videos", "none_yet": "baked zero loaves",
+        "places": {"London": "the Sunday bread class at E5 Bakehouse"},
+        "plan": "Split a starter and compare loaves in a week? Or go to {place} together?",
+        "first_go": "how to keep a starter alive", "invite": "bake your first loaf",
     },
 }
 

@@ -110,18 +110,18 @@ function avatar(p) {
 
 function describeOwn(s) {
   switch (s.kind) {
-    case "replay": return [`${s.label} — ${s.track}`, `${s.plays} plays · ${s.monthly_listeners.toLocaleString()} monthly listeners`];
+    case "replay": return [`${s.label} — ${s.track}`, `${s.plays} plays` + (s.monthly_listeners ? ` · ${s.monthly_listeners.toLocaleString()} monthly listeners` : "")];
     case "saved": return s.video ? [s.video, `Saved clip · audience of ${s.audience}`]
                                  : [`${s.label} videos`, `${s.count} saved · ${s.tried ? "has tried it" : "never tried it"}`];
     case "highlight": return [`“${s.label}”`, `${s.book} · your note: ${s.note}`];
-    case "pnl": return [s.label, `Total ${s.weekly.reduce((a, b) => a + b, 0).toLocaleString()} — visible only to you`];
+    case "pnl": return [s.label, `Total ${s.total.toLocaleString()} — visible only to you`];
   }
 }
 
 function describeShared(s) {
   switch (s.kind) {
     case "replay": return `${s.track}${s.b_side ? " (B-side)" : ""} by ${s.label} — ${s.plays} plays`;
-    case "saved": return s.video ? `Saved “${s.video}” (audience: ${s.audience})` : `${s.count} ${s.label.toLowerCase()} videos saved · ${s.tried ? "climbs" : "never tried"}`;
+    case "saved": return s.video ? `Saved “${s.video}” (audience: ${s.audience})` : `${s.count} ${s.label.toLowerCase()} videos saved · ${s.tried ? "has tried it" : "never tried it"}`;
     case "highlight": return `Highlighted in ${s.book} · note: “${s.note}”`;
     case "pnl": return "Weekly P&L shape (amounts hidden)";
   }
@@ -193,11 +193,14 @@ function renderSignals(me) {
   </div>`).join("");
 }
 
+let refreshSeq = 0;
 async function refresh() {
+  const seq = ++refreshSeq;
   const [me, intros] = await Promise.all([
     api(`/api/me?id=${state.viewer}`),
     api(state.mode === "mine" ? `/api/introductions?for=${state.viewer}` : "/api/introductions"),
   ]);
+  if (seq !== refreshSeq) return;
   renderSignals(me);
   renderIntros(intros);
 }
@@ -210,8 +213,11 @@ function toast(text) {
 document.addEventListener("change", async (e) => {
   if (e.target.id === "viewer") { state.viewer = e.target.value; return refresh(); }
   if (e.target.dataset.signal) {
-    await api("/api/share", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: state.viewer, signal_id: e.target.dataset.signal, shared: e.target.checked }) });
+    e.target.disabled = true;
+    try {
+      await api("/api/share", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: state.viewer, signal_id: e.target.dataset.signal, shared: e.target.checked }) });
+    } catch { toast("Couldn't save — try again"); }
     refresh();
   }
 });

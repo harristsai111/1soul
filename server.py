@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import agent
-from data import APPS, PEOPLE
+from data import PEOPLE
 
 STATIC = Path(__file__).parent / "static"
 CONSENT = agent.default_consent()
@@ -19,7 +19,7 @@ def own_profile(pid):
     person = PEOPLE[pid]
     return {
         "id": pid, "name": person["name"], "city": person["city"],
-        "signals": [dict(s, app_name=APPS[s["app"]]) for s in person["signals"]],
+        "signals": [agent.private_view(s) for s in person["signals"]],
         "shared": sorted(CONSENT[pid]),
     }
 
@@ -47,7 +47,8 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path == "/api/me":
             if q.get("id") not in PEOPLE:
                 return self._json({"error": "unknown person"}, 404)
-            return self._json(own_profile(q["id"]))
+            with LOCK:
+                return self._json(own_profile(q["id"]))
         if url.path == "/api/introductions":
             with LOCK:
                 consent = {k: set(v) for k, v in CONSENT.items()}
@@ -62,16 +63,29 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if urlparse(self.path).path != "/api/share":
             return self._json({"error": "not found"}, 404)
-        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-        pid, sid = body.get("id"), body.get("signal_id")
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(length) or b"{}")
+        except (ValueError, UnicodeDecodeError):
+            return self._json({"error": "body must be JSON"}, 400)
+        if not isinstance(body, dict):
+            return self._json({"error": "body must be a JSON object"}, 400)
+        pid, sid, shared = body.get("id"), body.get("signal_id"), body.get("shared")
         if pid not in PEOPLE or sid not in {s["id"] for s in PEOPLE[pid]["signals"]}:
             return self._json({"error": "unknown signal"}, 400)
+        if not isinstance(shared, bool):
+            return self._json({"error": "'shared' must be true or false"}, 400)
         with LOCK:
-            (CONSENT[pid].add if body.get("shared") else CONSENT[pid].discard)(sid)
-        return self._json(own_profile(pid))
+            (CONSENT[pid].add if shared else CONSENT[pid].discard)(sid)
+            profile = own_profile(pid)
+        return self._json(profile)
+
+
+def make_server(port, host="0.0.0.0"):
+    return ThreadingHTTPServer((host, port), Handler)
 
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     print(f"1soul running on http://localhost:{port}")
-    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
+    make_server(port).serve_forever()
